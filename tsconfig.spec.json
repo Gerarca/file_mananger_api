@@ -1,0 +1,11 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "module": "commonjs",
+    "moduleResolution": "node",
+    "target": "ES2020",
+    "types": ["jest", "node"],
+    "resolvePackageJsonExports": false
+  },
+  "include": ["src/**/*", "test/**/*"]
+}

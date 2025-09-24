@@ -1,0 +1,23 @@
+version: '3.8'
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: file_mananger_mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: ${DB_PASSWORD}_root  
+      MYSQL_DATABASE: ${DB_DATABASE}
+      MYSQL_USER: ${DB_USERNAME}
+      MYSQL_PASSWORD: ${DB_PASSWORD}
+    ports:
+      - "${DB_PORT}:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    networks:
+      - nestjs_network
+
+volumes:
+  mysql_data:
+
+networks:
+  nestjs_network:
+    driver: bridge

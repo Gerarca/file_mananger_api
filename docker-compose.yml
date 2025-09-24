@@ -1,0 +1,65 @@
+version: '3.8'
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: file_mananger
+    environment:
+      MYSQL_ROOT_PASSWORD: ${DB_PASSWORD}_root  
+      MYSQL_DATABASE: ${DB_DATABASE}
+      MYSQL_USER: ${DB_USERNAME}
+      MYSQL_PASSWORD: ${DB_PASSWORD}
+    ports:
+      - "${DB_PORT}:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    networks:
+      - nestjs_network
+
+  app:
+    build: .
+    container_name: file_manager_app
+    environment:
+      # Database
+      DB_HOST: ${DB_HOST}  
+      DB_PORT: ${DB_PORT}
+      DB_USERNAME: ${DB_USERNAME}
+      DB_PASSWORD: ${DB_PASSWORD}
+      DB_DATABASE: ${DB_DATABASE}
+      
+      # JWT
+      JWT_SECRET: ${JWT_SECRET}
+      JWT_EXPIRATION: ${JWT_EXPIRATION}
+      
+      # Email
+      EMAIL_HOST: ${EMAIL_HOST}
+      EMAIL_PORT: ${EMAIL_PORT}
+      EMAIL_USER: ${EMAIL_USER}
+      EMAIL_PASS: ${EMAIL_PASS}
+      EMAIL_FROM: ${EMAIL_FROM}
+      
+      # App
+      PORT: ${PORT}
+      NODE_ENV: ${NODE_ENV}
+      
+      # Unsplash
+      UNSPLASH_ACCESS_KEY: ${UNSPLASH_ACCESS_KEY}
+      
+      # AWS
+      AWS_BUCKET_NAME: ${AWS_BUCKET_NAME}
+      AWS_ACCESS_KEY_ID: ${AWS_ACCESS_KEY_ID}
+      AWS_SECRET_ACCESS_KEY: ${AWS_SECRET_ACCESS_KEY}
+      AWS_REGION: ${AWS_REGION}
+    ports:
+      - "${PORT}:${PORT}"
+    depends_on:
+      - mysql
+    networks:
+      - nestjs_network
+    restart: unless-stopped
+
+volumes:
+  mysql_data:
+
+networks:
+  nestjs_network:
+    driver: bridge

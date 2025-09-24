@@ -1,0 +1,31 @@
+# Database
+DB_HOST=mysql
+DB_PORT=3306
+DB_USERNAME=nestjs_user
+DB_PASSWORD=nestjs_password
+DB_DATABASE=file_manager
+
+# JWT
+JWT_SECRET=your-super-secret-key
+JWT_EXPIRATION=1d
+
+# Email
+EMAIL_HOST=smtp.ethereal.email
+EMAIL_PORT=587
+EMAIL_USER=aarh5aok3msfnjgi@ethereal.email
+EMAIL_PASS=AqAeSNWfTXzWfb1F31 
+EMAIL_FROM=noreply@filemanager.com
+
+# App
+PORT=3000
+NODE_ENV=development
+
+UNSPLASH_ACCESS_KEY=Kcn9PuGyOHf_8TgzhWvYPD9DpqyV6lKrT4Yanw8dW78
+
+AWS_BUCKET_NAME=gerarca
+AWS_ACCESS_KEY_ID=AKIASPRZEZAHIQ4XEXRM
+AWS_SECRET_ACCESS_KEY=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
+AWS_REGION=us-east-2
+
+      
+     
